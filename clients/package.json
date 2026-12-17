@@ -1,7 +1,7 @@
 {
   "name": "scrap-marketplace",
   "version": "1.0.0",
-  "homepage": "/E-ScrapBazar",
+  "homepage": "/",
   "private": true,
   "dependencies": {
     "@react-oauth/google": "^0.12.1",
