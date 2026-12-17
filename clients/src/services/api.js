@@ -2,7 +2,7 @@ const BASE =
   process.env.REACT_APP_API_URL ||
   //'http://44.215.22.94:5000/api';
   //'http://localhost:5000/api';
-  'https://e-scrapmart.onrender.com/';
+  'https://e-scrapmart.onrender.com';
 
 /* ── Token helpers ─────────────────────────────────────────── */
 export const getToken  = ()        => localStorage.getItem('sb_token');
