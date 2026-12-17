@@ -1,0 +1,25 @@
+{
+  "cities": [
+    "Kakinada",
+    "Samalkota",
+    "Peddapuram",
+    "Prathipadu",
+    "Rajanagaram",
+    "Rowthulapudi",
+    "Kirlampudi",
+    "Korukonda",
+    "Kotananduru",
+    "Gollaprolu",
+    "Thondangi",
+    "Draksharamam",
+    "Ramachandrapuram",
+    "Razole",
+    "Amalapuram",
+    "Pithapuram",
+    "Tuni"
+  ],
+  "states": [
+    "Andhra Pradesh"
+  ],
+  "serviceNote": "We currently accept pickups only from Kakinada and surrounding towns within a 40 km radius."
+}

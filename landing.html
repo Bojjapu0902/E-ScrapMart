@@ -1,0 +1,1226 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>- ScrapConnect — Sell Old Appliances, Get Paid Instantly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:        #002F34;
+      --primary-light:  #004D54;
+      --primary-dark:   #001A1E;
+      --accent:         #23E5DB;
+      --accent-yellow:  #FFCD1E;
+      --accent-orange:  #FF6B35;
+      --ink:            #1e293b;
+      --ink-muted:      #64748b;
+      --ink-subtle:     #94a3b8;
+      --surface:        #ffffff;
+      --surface-page:   #f8fafc;
+      --line:           #e2e8f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--surface-page);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ─────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .text-accent   { color: var(--accent); }
+    .text-yellow   { color: var(--accent-yellow); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; font-size: 0.8rem; font-weight: 600;
+      padding: 0.375rem 1rem; border-radius: 999px; backdrop-filter: blur(6px);
+    }
+    .badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80; flex-shrink: 0;
+      animation: pulse 1.8s infinite;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent-yellow); color: var(--primary);
+      font-weight: 900; font-size: 0.9rem; padding: 0.8rem 1.75rem;
+      border-radius: 0.75rem; border: none; cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(255,205,30,0.3);
+      transition: filter 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(0.95); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.96); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: #fff;
+      font-weight: 700; font-size: 0.9rem; padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+
+    /* ── Animations ──────────────────────────────────────────── */
+    @keyframes pulse   { 0%,100%{opacity:1} 50%{opacity:.4} }
+    @keyframes float   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes blob    { 0%,100%{transform:scale(1) translate(0,0)} 40%{transform:scale(1.06) translate(12px,-8px)} 70%{transform:scale(.96) translate(-6px,6px)} }
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+    @keyframes progBar { from{width:0} to{width:100%} }
+    @keyframes circuit { 0%,100%{opacity:.045} 50%{opacity:.085} }
+    @keyframes cardIn  { from{opacity:0;transform:translateY(16px) scale(.96)} to{opacity:1;transform:none} }
+    @keyframes counterUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+    .fade-in { animation: fadeUp 0.6s ease both; }
+    .float   { animation: float 5s ease-in-out infinite; }
+
+    /* ── Navbar ──────────────────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(0,47,52,0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .navbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .logo { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-yellow) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 900; color: var(--primary);
+    }
+    .logo-text { font-weight: 900; font-size: 1.15rem; color: #fff; letter-spacing: -0.3px; }
+    .logo-text span { color: var(--accent-yellow); }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--accent-yellow); color: var(--primary);
+      font-weight: 800; font-size: 0.8rem; padding: 0.5rem 1.125rem;
+      border-radius: 0.625rem; border: none; cursor: pointer;
+      transition: filter 0.15s; text-decoration: none;
+    }
+    .nav-cta:hover { filter: brightness(0.95); }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #002F34 0%, #004D54 50%, #006B73 100%);
+      padding: 5rem 1.5rem 4.5rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-bg svg.dots { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .055; }
+    .hero-bg svg.circuit { position: absolute; inset: 0; width: 100%; height: 100%; animation: circuit 4s ease-in-out infinite; }
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(60px);
+      animation: blob 10s ease-in-out infinite;
+    }
+    .blob-1 { width: 380px; height: 380px; top: -80px; left: -80px; background: rgba(35,229,219,.13); }
+    .blob-2 { width: 320px; height: 320px; bottom: -80px; right: -40px; background: rgba(255,205,30,.11); animation-delay: 4s; }
+    .blob-3 { width: 260px; height: 260px; top: 33%; right: 33%; background: rgba(35,229,219,.05); animation-delay: 2s; }
+
+    .hero-grid {
+      position: relative; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;
+    }
+    @media(min-width:900px){ .hero-grid{ grid-template-columns: 7fr 5fr; } }
+
+    .hero-copy { color: #fff; text-align: center; }
+    @media(min-width:900px){ .hero-copy{ text-align: left; } }
+
+    .hero-badge { margin-bottom: 1.25rem; }
+
+    .hero-h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 900; line-height: 1.15;
+      margin-bottom: 0.875rem; letter-spacing: -1px;
+    }
+    .hero-sub {
+      color: rgba(255,255,255,.7); font-size: clamp(0.95rem, 2vw, 1.1rem);
+      max-width: 480px; margin: 0 auto 2rem; line-height: 1.7;
+    }
+    @media(min-width:900px){ .hero-sub{ margin-left:0; } }
+
+    /* Search bar */
+    .search-bar {
+      background: #fff; border-radius: 1rem; padding: 0.4rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      max-width: 520px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0.375rem;
+    }
+    @media(min-width:900px){ .search-bar{ margin-left:0; } }
+    @media(min-width:560px){ .search-bar{ flex-direction: row; } }
+
+    .search-loc {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0 0.75rem; border-right: none; flex-shrink: 0;
+    }
+    @media(min-width:560px){ .search-loc{ border-right: 1px solid var(--line); } }
+    .search-loc svg { color: var(--ink-muted); flex-shrink:0; }
+    .search-loc select {
+      border: none; outline: none; background: transparent;
+      font-size: 0.85rem; color: #4b5563; font-family: inherit;
+    }
+    .search-input {
+      flex: 1; padding: 0.65rem 0.875rem; border: none; outline: none;
+      font-size: 0.875rem; color: #374151; font-family: inherit;
+      background: transparent;
+    }
+    .search-input::placeholder { color: var(--ink-subtle); }
+    .search-btn {
+      background: var(--primary); color: #fff;
+      font-weight: 800; font-size: 0.875rem; padding: 0.65rem 1.5rem;
+      border-radius: 0.6rem; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .search-btn:hover { background: var(--primary-light); }
+    .search-btn:active { transform: scale(0.96); }
+
+    /* Quick tags */
+    .quick-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      justify-content: center; margin-top: 1.25rem;
+    }
+    @media(min-width:900px){ .quick-tags{ justify-content: flex-start; } }
+    .quick-tag {
+      background: rgba(255,255,255,.13); color: #fff; border: 1px solid rgba(255,255,255,.2);
+      font-size: 0.75rem; font-weight: 600; padding: 0.375rem 0.875rem;
+      border-radius: 999px; cursor: pointer; transition: background 0.2s;
+    }
+    .quick-tag:hover { background: rgba(255,255,255,.22); }
+
+    /* Carousel card */
+    .hero-card-wrap {
+      display: flex; justify-content: center;
+    }
+    .hero-card {
+      width: 100%; max-width: 300px;
+      border-radius: 1.5rem; overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08);
+      animation: float 5.5s ease-in-out infinite;
+    }
+    .card-header {
+      padding: 1.25rem 1.25rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      transition: background 0.5s ease;
+    }
+    .card-header-top {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .card-label { font-size: 0.6rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+    .card-counter { font-size: 0.6rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; }
+    .card-emoji { font-size: 4.5rem; line-height: 1; margin: 0.875rem 0; animation: cardIn .4s cubic-bezier(.22,.68,0,1.1) both; }
+    .card-name { font-weight: 900; font-size: 1.15rem; animation: cardIn .4s .05s cubic-bezier(.22,.68,0,1.1) both; }
+
+    .card-body { background: #fff; padding: 1.125rem 1.25rem 1.25rem; }
+    .card-desc { font-size: 0.72rem; color: var(--ink-muted); text-align: center; line-height: 1.6; margin-bottom: 0.875rem; animation: cardIn .4s .07s both; }
+    .card-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.875rem; padding: 0 0.25rem;
+      animation: cardIn .4s .1s both;
+    }
+    .card-meta-label { font-size: 0.65rem; color: var(--ink-subtle); font-weight: 500; margin-bottom: 0.125rem; }
+    .card-meta-val { font-weight: 900; font-size: 0.8rem; }
+    .card-chips { display: flex; flex-wrap: wrap; gap: 0.25rem; justify-content: center; margin-bottom: 0.875rem; animation: cardIn .4s .12s both; }
+    .card-chip { font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 600; }
+    .card-cta {
+      width: 100%; font-weight: 800; padding: 0.65rem; border-radius: 0.75rem; border: none;
+      font-size: 0.85rem; cursor: pointer; color: #fff; margin-bottom: 0.875rem;
+      transition: filter .2s; font-family: inherit;
+    }
+    .card-cta:hover { filter: brightness(.9); }
+    .card-prog-track { height: 4px; background: #f1f5f9; border-radius: 999px; overflow: hidden; margin-bottom: 0.75rem; }
+    .card-prog-fill { height: 100%; border-radius: 999px; animation: progBar 3s linear infinite; }
+    .card-dots { display: flex; justify-content: center; gap: 4px; }
+    .card-dot { height: 6px; border-radius: 999px; cursor: pointer; transition: width .3s, background .3s; }
+
+    /* ── Stats ───────────────────────────────────────────────── */
+    .stats-bar {
+      background: var(--primary-dark); padding: 1.75rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    }
+    @media(min-width:700px){ .stats-inner{ grid-template-columns: repeat(4,1fr); } }
+    .stat-item { text-align: center; padding: 0.75rem; }
+    .stat-icon { font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .stat-value { font-size: 1.75rem; font-weight: 900; color: var(--accent-yellow); line-height: 1; margin-bottom: 0.25rem; }
+    .stat-label { font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.125rem; }
+    .stat-desc { font-size: 0.7rem; color: rgba(255,255,255,.4); }
+
+    /* ── Section headings ────────────────────────────────────── */
+    .section { padding: 5rem 1.5rem; }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      background: rgba(35,229,219,.1); border: 1px solid rgba(35,229,219,.2);
+      color: var(--accent); font-size: 0.75rem; font-weight: 700;
+      padding: 0.3rem 0.875rem; border-radius: 999px; margin-bottom: 1rem;
+    }
+    .section-badge .dot-sm { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.8s infinite; }
+    .section-title { font-size: clamp(1.6rem,3.5vw,2.25rem); font-weight: 900; color: var(--ink); letter-spacing: -0.5px; margin-bottom: 0.5rem; }
+    .section-title.light { color: #fff; }
+    .section-sub { font-size: 0.95rem; color: var(--ink-muted); max-width: 520px; }
+    .section-sub.light { color: rgba(255,255,255,.5); }
+
+    /* ── Categories ─────────────────────────────────────────── */
+    .cats-section { background: var(--surface-page); }
+    .cats-header { text-align: center; margin-bottom: 2.5rem; }
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 0.875rem;
+    }
+    @media(min-width:560px){ .cats-grid{ grid-template-columns: repeat(3,1fr); } }
+    @media(min-width:900px){ .cats-grid{ grid-template-columns: repeat(6,1fr); } }
+
+    .cat-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 1rem;
+      padding: 1.25rem 0.875rem; text-align: center; cursor: pointer;
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+      text-decoration: none; color: inherit;
+    }
+    .cat-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .cat-emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+    .cat-name { font-size: 0.78rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; }
+    .cat-range { font-size: 0.68rem; color: var(--ink-subtle); font-weight: 500; }
+
+    /* ── Why choose us ───────────────────────────────────────── */
+    .why-section { background: #fff; }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2.5rem;
+    }
+    @media(min-width:600px){ .why-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:900px){ .why-grid{ grid-template-columns: repeat(3,1fr); } }
+
+    .why-card {
+      background: var(--surface-page); border: 1.5px solid var(--line); border-radius: 1.25rem;
+      padding: 1.75rem 1.5rem; transition: box-shadow .25s, transform .25s, border-color .25s;
+    }
+    .why-card:hover {
+      box-shadow: 0 12px 40px rgba(35,229,219,.12);
+      transform: translateY(-5px); border-color: var(--accent);
+    }
+    .why-icon {
+      width: 48px; height: 48px; border-radius: 0.875rem;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .why-title { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.5rem; }
+    .why-desc { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.65; }
+
+    /* ── How it works ────────────────────────────────────────── */
+    .hiw-section {
+      background: linear-gradient(145deg, #001E22 0%, #002F34 50%, #003840 100%);
+      border-radius: 1.5rem; overflow: hidden;
+      margin: 5rem 1.5rem; padding: 4rem 1.5rem;
+      position: relative;
+    }
+    .hiw-dot-bg {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hiw-dot-bg svg { width: 100%; height: 100%; opacity: .045; }
+    .hiw-glow-1 { position: absolute; top: -5rem; left: -5rem; width: 14rem; height: 14rem; border-radius:50%; background:rgba(35,229,219,.07); filter:blur(40px); }
+    .hiw-glow-2 { position: absolute; bottom: -4rem; right: -4rem; width: 16rem; height: 16rem; border-radius:50%; background:rgba(255,205,30,.06); filter:blur(40px); }
+
+    .hiw-header { text-align: center; margin-bottom: 3rem; position: relative; }
+    .hiw-steps {
+      position: relative; max-width: 900px; margin: 0 auto;
+      display: flex; align-items: flex-start; gap: 0;
+    }
+    .hiw-step {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      position: relative; cursor: pointer;
+    }
+    .hiw-connector {
+      flex: 1; display: flex; align-items: center; padding-top: 2rem;
+    }
+    .hiw-line {
+      flex: 1; height: 1px; background: rgba(255,255,255,.08); position: relative;
+    }
+    .hiw-arrow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      color: rgba(255,255,255,.18);
+    }
+    .hiw-icon-wrap {
+      width: 60px; height: 60px; border-radius: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.55);
+      position: relative;
+      transition: all .25s cubic-bezier(.22,.68,0,1.2);
+    }
+    .hiw-step:hover .hiw-icon-wrap {
+      border-color: var(--accent);
+      background: rgba(35,229,219,.12);
+      color: var(--accent);
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 12px 32px rgba(0,0,0,.4), 0 0 0 6px rgba(35,229,219,.1);
+    }
+    .hiw-step.step-3:hover .hiw-icon-wrap,
+    .hiw-step.step-4:hover .hiw-icon-wrap {
+      border-color: var(--accent-yellow);
+      background: rgba(255,205,30,.1);
+      color: var(--accent-yellow);
+      box-shadow: 0 12px 32px rgba(0,0,0,.4), 0 0 0 6px rgba(255,205,30,.1);
+    }
+    .hiw-badge {
+      position: absolute; top: -8px; right: -8px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.6);
+      font-size: 0.55rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s;
+    }
+    .hiw-step:hover .hiw-badge { background: var(--accent); color: var(--primary); }
+    .hiw-step.step-3:hover .hiw-badge,
+    .hiw-step.step-4:hover .hiw-badge { background: var(--accent-yellow); }
+    .hiw-icon-wrap svg { width: 28px; height: 28px; }
+    .hiw-step-label {
+      margin-top: 0.75rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+      color: rgba(255,255,255,.35); transition: color .2s;
+    }
+    .hiw-step:hover .hiw-step-label { color: var(--accent); }
+    .hiw-step.step-3:hover .hiw-step-label,
+    .hiw-step.step-4:hover .hiw-step-label { color: var(--accent-yellow); }
+
+    .hiw-tooltip {
+      position: absolute; bottom: calc(100% + 18px); left: 50%;
+      transform: translateX(-50%);
+      width: 240px; z-index: 20; pointer-events: none;
+      animation: cardIn .22s cubic-bezier(.22,.68,0,1.15) both;
+      display: none;
+    }
+    .hiw-step:hover .hiw-tooltip { display: block; }
+    .hiw-tooltip-inner {
+      background: linear-gradient(145deg,#001A1E,#002830);
+      border: 1.5px solid rgba(35,229,219,.25);
+      border-radius: 1rem; padding: 1rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,.55);
+    }
+    .hiw-step.step-3 .hiw-tooltip-inner,
+    .hiw-step.step-4 .hiw-tooltip-inner { border-color: rgba(255,205,30,.25); }
+    .hiw-tt-tag {
+      display: inline-block; font-size: 0.6rem; font-weight: 900; letter-spacing: .08em;
+      padding: 0.15rem 0.625rem; border-radius: 999px; margin-bottom: 0.6rem;
+      background: rgba(35,229,219,.12); color: var(--accent);
+      border: 1px solid rgba(35,229,219,.22);
+    }
+    .hiw-step.step-3 .hiw-tt-tag,
+    .hiw-step.step-4 .hiw-tt-tag { background: rgba(255,205,30,.1); color: var(--accent-yellow); border-color: rgba(255,205,30,.22); }
+    .hiw-tt-title { font-weight: 800; color: #fff; font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .hiw-tt-div { height: 1px; background: rgba(35,229,219,.15); margin-bottom: 0.6rem; }
+    .hiw-step.step-3 .hiw-tt-div,
+    .hiw-step.step-4 .hiw-tt-div { background: rgba(255,205,30,.15); }
+    .hiw-tt-desc { font-size: 0.73rem; color: rgba(255,255,255,.5); line-height: 1.55; margin-bottom: 0.6rem; }
+    .hiw-tt-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font-size: 0.65rem; font-weight: 600;
+      background: rgba(35,229,219,.1); color: var(--accent);
+      padding: 0.25rem 0.625rem; border-radius: 999px;
+      border: 1px solid rgba(35,229,219,.2);
+    }
+    .hiw-step.step-3 .hiw-tt-pill,
+    .hiw-step.step-4 .hiw-tt-pill { background: rgba(255,205,30,.08); color: var(--accent-yellow); border-color: rgba(255,205,30,.2); }
+    .hiw-tt-caret {
+      position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%) rotate(45deg);
+      width: 14px; height: 14px; border-radius: 2px;
+      background: #002830;
+      border: 1.5px solid rgba(35,229,219,.25);
+      border-top: none; border-left: none;
+    }
+
+    .hiw-cta { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 2.5rem; position: relative; }
+    @media(min-width:600px){ .hiw-cta{ flex-direction: row; justify-content: center; } }
+
+    /* ── Pricing section ─────────────────────────────────────── */
+    .rates-section { background: var(--primary-dark); padding: 4rem 1.5rem; }
+    .rates-header { text-align: center; margin-bottom: 2.5rem; }
+    .rates-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem;
+    }
+    @media(min-width:600px){ .rates-grid{ grid-template-columns: repeat(3,1fr); } }
+    @media(min-width:900px){ .rates-grid{ grid-template-columns: repeat(6,1fr); } }
+
+    .rate-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 1rem; padding: 1.25rem 1rem; text-align: center;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .rate-card:hover {
+      background: rgba(255,255,255,.09); border-color: rgba(35,229,219,.3);
+      transform: translateY(-4px);
+    }
+    .rate-emoji { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .rate-name { font-size: 0.75rem; font-weight: 700; color: #fff; margin-bottom: 0.625rem; }
+    .rate-range { font-size: 0.8rem; font-weight: 800; color: var(--accent-yellow); margin-bottom: 0.25rem; }
+    .rate-note { font-size: 0.65rem; color: rgba(255,255,255,.35); }
+
+    /* ── Testimonials ────────────────────────────────────────── */
+    .test-section { background: var(--surface-page); }
+    .test-header { text-align: center; margin-bottom: 2.5rem; }
+    .test-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+    }
+    @media(min-width:700px){ .test-grid{ grid-template-columns: repeat(3,1fr); } }
+
+    .test-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 1.25rem;
+      padding: 1.5rem; transition: box-shadow .2s, transform .2s;
+    }
+    .test-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.1); transform: translateY(-3px); }
+    .test-stars { color: var(--accent-yellow); font-size: 0.875rem; margin-bottom: 0.75rem; }
+    .test-text { font-size: 0.875rem; color: var(--ink-muted); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+    .test-author { display: flex; align-items: center; gap: 0.625rem; }
+    .test-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.875rem; color: var(--primary);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-yellow) 100%);
+      flex-shrink: 0;
+    }
+    .test-name { font-weight: 700; font-size: 0.85rem; color: var(--ink); }
+    .test-meta { font-size: 0.73rem; color: var(--ink-subtle); }
+
+    /* ── CTA Banner ──────────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, #001A1E 0%, #002F34 60%, #003840 100%);
+      border-radius: 1.5rem; margin: 0 1.5rem 5rem; padding: 3.5rem 2rem;
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='2' cy='2' r='1.5' fill='white' opacity='.05'/%3E%3C/svg%3E");
+    }
+    .cta-inner { position: relative; max-width: 700px; margin: 0 auto; }
+    .cta-pre { color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+    .cta-h2 { font-size: clamp(1.5rem,4vw,2.5rem); font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -0.5px; }
+    .cta-sub { color: rgba(255,255,255,.55); font-size: 0.95rem; max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+    .cta-btns { display: flex; flex-direction: column; align-items: center; gap: 0.875rem; }
+    @media(min-width:500px){ .cta-btns{ flex-direction: row; justify-content: center; } }
+    .cta-note { margin-top: 1rem; font-size: 0.75rem; color: rgba(255,255,255,.3); }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    .footer {
+      background: var(--primary-dark); color: rgba(255,255,255,.5);
+      padding: 3rem 1.5rem 2rem; border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr; gap: 2rem;
+    }
+    @media(min-width:700px){ .footer-grid{ grid-template-columns: 2fr 1fr 1fr; } }
+    .footer-brand .logo-text { font-size: 1.25rem; }
+    .footer-tagline { font-size: 0.82rem; margin-top: 0.625rem; max-width: 260px; line-height: 1.6; }
+    .footer-col-title { color: #fff; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.875rem; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a { font-size: 0.82rem; color: rgba(255,255,255,.45); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1100px; margin: 2rem auto 0;
+      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.07);
+      display: flex; flex-direction: column; gap: 0.5rem; align-items: center;
+      text-align: center; font-size: 0.78rem;
+    }
+    @media(min-width:600px){ .footer-bottom{ flex-direction: row; justify-content: space-between; } }
+    .footer-eco { color: var(--accent); font-weight: 600; }
+
+    /* ── Scroll reveal ───────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">♻</div>
+      <span class="logo-text">E-Scrap<span>Bazar</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#categories">Categories</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#rates">Rates</a>
+      <a href="#contact" class="nav-cta">Sell Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg class="dots" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="1.5" fill="white"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#dots)"/>
+    </svg>
+    <svg class="circuit" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="22%" x2="38%" y2="22%" stroke="white" stroke-width="1" stroke-dasharray="50,18"/>
+      <line x1="62%" y1="22%" x2="100%" y2="22%" stroke="white" stroke-width="1" stroke-dasharray="50,18"/>
+      <line x1="0" y1="78%" x2="42%" y2="78%" stroke="white" stroke-width="1" stroke-dasharray="44,22"/>
+      <line x1="58%" y1="78%" x2="100%" y2="78%" stroke="white" stroke-width="1" stroke-dasharray="44,22"/>
+      <line x1="18%" y1="0" x2="18%" y2="35%" stroke="white" stroke-width="1" stroke-dasharray="30,15"/>
+      <line x1="82%" y1="0" x2="82%" y2="30%" stroke="white" stroke-width="1" stroke-dasharray="25,20"/>
+      <circle cx="18%" cy="22%" r="4.5" fill="white" opacity="0.9"/>
+      <circle cx="82%" cy="22%" r="4.5" fill="white" opacity="0.9"/>
+      <circle cx="50%" cy="10%" r="3" fill="#23E5DB" opacity="0.9"/>
+      <circle cx="90%" cy="50%" r="3" fill="#FFCD1E" opacity="0.8"/>
+    </svg>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="hero-grid">
+    <!-- LEFT: copy + search -->
+    <div class="hero-copy">
+      <div class="hero-badge">
+        <div class="badge">
+          <div class="dot"></div>
+          Serving Kakinada &amp; 40 km radius — Free Doorstep Pickup
+        </div>
+      </div>
+
+      <h1 class="hero-h1">
+        Sell Your Old Appliances<br/>
+        <span class="text-yellow">Get Paid Instantly</span>
+      </h1>
+
+      <p class="hero-sub">
+        Kakinada's trusted platform — we pick up from your doorstep and pay on the spot. No middlemen, no haggling, no delays.
+      </p>
+
+      <form class="search-bar" onsubmit="handleSearch(event)">
+        <div class="search-loc">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <select>
+            <option value="">Kakinada</option>
+            <option>Rajahmundry</option>
+            <option>Amalapuram</option>
+            <option>Samalkot</option>
+          </select>
+        </div>
+        <input class="search-input" type="text" placeholder="Search — refrigerator, AC, laptop..."/>
+        <button class="search-btn" type="submit">Search</button>
+      </form>
+
+      <div class="quick-tags">
+        <span style="color:rgba(255,255,255,.45);font-size:0.8rem;line-height:2;">Popular:</span>
+        <button class="quick-tag" onclick="handleTag('Refrigerator')">Refrigerator</button>
+        <button class="quick-tag" onclick="handleTag('Washing Machine')">Washing Machine</button>
+        <button class="quick-tag" onclick="handleTag('Air Conditioner')">Air Conditioner</button>
+        <button class="quick-tag" onclick="handleTag('Laptop')">Laptop</button>
+        <button class="quick-tag" onclick="handleTag('Mobile Phone')">Mobile Phone</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: carousel card -->
+    <div class="hero-card-wrap">
+      <div class="hero-card" id="heroCard">
+        <div class="card-header" id="cardHeader">
+          <div class="card-header-top">
+            <span class="card-label" id="cardAccentLabel">What We Accept</span>
+            <span class="card-counter" id="cardCounter">1 / 8</span>
+          </div>
+          <div class="card-emoji" id="cardEmoji">🧊</div>
+          <div class="card-name" id="cardName">Refrigerators</div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc" id="cardDesc">Single door, double door, side-by-side and mini fridges</p>
+          <div class="card-meta" id="cardMeta">
+            <div>
+              <div class="card-meta-label">Est. price range</div>
+              <div class="card-meta-val" id="cardPrice" style="color:#3B82F6">₹1,500–₹5,000</div>
+            </div>
+            <div style="text-align:right">
+              <div class="card-meta-label">Listed nearby</div>
+              <div class="card-meta-val" id="cardCount">0+ items</div>
+            </div>
+          </div>
+          <div class="card-chips" id="cardChips"></div>
+          <button class="card-cta" id="cardCta">Sell Yours →</button>
+          <div class="card-prog-track">
+            <div class="card-prog-fill" id="cardProg" style="background:#3B82F6; animation-duration:3000ms;"></div>
+          </div>
+          <div class="card-dots" id="cardDots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATS ════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-icon">📋</div>
+      <div class="stat-value">500+</div>
+      <div class="stat-label">Active Listings</div>
+      <div class="stat-desc">Old appliances listed</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">😊</div>
+      <div class="stat-value">200+</div>
+      <div class="stat-label">Happy Sellers</div>
+      <div class="stat-desc">Served in Kakinada area</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">📍</div>
+      <div class="stat-value">40 km</div>
+      <div class="stat-label">Service Radius</div>
+      <div class="stat-desc">From Kakinada city centre</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">♻️</div>
+      <div class="stat-value">1,000+</div>
+      <div class="stat-label">Appliances Collected</div>
+      <div class="stat-desc">Successfully picked up</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ CATEGORIES ═══════════════════════ -->
+<section class="section cats-section" id="categories">
+  <div class="container">
+    <div class="cats-header reveal">
+      <div class="section-badge"><span class="dot-sm"></span> What We Accept</div>
+      <h2 class="section-title">Browse by Category</h2>
+      <p class="section-sub" style="margin: 0.5rem auto 0; text-align:center;">
+        From large appliances to small electronics — we accept it all
+      </p>
+    </div>
+    <div class="cats-grid reveal">
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">🧊</div>
+        <div class="cat-name">Refrigerators</div>
+        <div class="cat-range">₹1,500 – ₹5,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">🫧</div>
+        <div class="cat-name">Washing Machines</div>
+        <div class="cat-range">₹800 – ₹3,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">❄️</div>
+        <div class="cat-name">Air Conditioners</div>
+        <div class="cat-range">₹2,000 – ₹8,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">💻</div>
+        <div class="cat-name">Laptops</div>
+        <div class="cat-range">₹2,000 – ₹12,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">📱</div>
+        <div class="cat-name">Mobile Phones</div>
+        <div class="cat-range">₹500 – ₹10,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">📺</div>
+        <div class="cat-name">TVs</div>
+        <div class="cat-range">₹1,000 – ₹15,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">🖥️</div>
+        <div class="cat-name">Computers</div>
+        <div class="cat-range">₹1,000 – ₹8,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">📷</div>
+        <div class="cat-name">Cameras</div>
+        <div class="cat-range">₹500 – ₹20,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">🔊</div>
+        <div class="cat-name">Audio Systems</div>
+        <div class="cat-range">₹300 – ₹8,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">🎮</div>
+        <div class="cat-name">Gaming Consoles</div>
+        <div class="cat-range">₹1,000 – ₹25,000</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">🥤</div>
+        <div class="cat-name">Mixers</div>
+        <div class="cat-range">₹200 – ₹800</div>
+      </a>
+      <a href="#" class="cat-card">
+        <div class="cat-emoji">💨</div>
+        <div class="cat-name">Vacuum Cleaners</div>
+        <div class="cat-range">₹400 – ₹2,000</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ WHY CHOOSE US ════════════════════ -->
+<section class="section why-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:0">
+      <div class="section-badge"><span class="dot-sm"></span> Our Promise</div>
+      <h2 class="section-title">Why Choose - ScrapConnect?</h2>
+      <p class="section-sub" style="margin: 0.5rem auto 0; text-align:center;">
+        We make selling old appliances effortless — transparent, fast and fair
+      </p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon" style="background:rgba(35,229,219,.1);">🚪</div>
+        <div class="why-title">Doorstep Pickup</div>
+        <div class="why-desc">We come to you. Schedule a time that works, and our team handles the heavy lifting at your door.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:rgba(255,205,30,.1);">💰</div>
+        <div class="why-title">Instant Payment</div>
+        <div class="why-desc">Get paid cash or UPI the moment we pick up — no waiting, no bank delays, no hidden deductions.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:rgba(72,199,142,.1);">✅</div>
+        <div class="why-title">Transparent Pricing</div>
+        <div class="why-desc">See estimated price ranges upfront. Our rates are competitive and updated weekly based on market rates.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:rgba(255,107,53,.1);">♻️</div>
+        <div class="why-title">Eco-Friendly Disposal</div>
+        <div class="why-desc">Every appliance is responsibly recycled or refurbished. You earn money and help the environment.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:rgba(168,85,247,.1);">🛡️</div>
+        <div class="why-title">Verified Team</div>
+        <div class="why-desc">All our pickup agents are background-checked and identified. 100% safe and professional service.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:rgba(59,130,246,.1);">⚡</div>
+        <div class="why-title">Free &amp; Fast Listing</div>
+        <div class="why-desc">List your appliance in under 2 minutes — no fees, no paperwork. We review and confirm within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ HOW IT WORKS ═════════════════════ -->
+<div class="hiw-section" id="how-it-works">
+  <div class="hiw-dot-bg">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="hiw-dots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.5" fill="white"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#hiw-dots)"/>
+    </svg>
+    <div class="hiw-glow-1"></div>
+    <div class="hiw-glow-2"></div>
+  </div>
+
+  <div class="hiw-header">
+    <div class="section-badge" style="margin-bottom:0.875rem;">
+      <span class="dot-sm"></span> Simple 4-Step Process
+    </div>
+    <h2 class="section-title light">How It Works</h2>
+    <p class="section-sub light" style="margin:0.375rem auto 0; text-align:center;">
+      Hover each step to learn what happens — from listing to cash in hand
+    </p>
+  </div>
+
+  <div class="hiw-steps">
+    <!-- Step 1 -->
+    <div class="hiw-step">
+      <div class="hiw-tooltip">
+        <div class="hiw-tooltip-inner">
+          <span class="hiw-tt-tag">Step 01</span>
+          <div class="hiw-tt-title">List Your Appliance</div>
+          <div class="hiw-tt-div"></div>
+          <div class="hiw-tt-desc">Snap a few photos, choose your appliance type, and submit — completely free. Done in under 2 minutes, no paperwork.</div>
+          <span class="hiw-tt-pill">📸 Free · Takes 2 minutes</span>
+        </div>
+        <div class="hiw-tt-caret"></div>
+      </div>
+      <div class="hiw-icon-wrap">
+        <span class="hiw-badge">1</span>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+      <div class="hiw-step-label">List</div>
+    </div>
+
+    <div class="hiw-connector">
+      <div class="hiw-line">
+        <svg class="hiw-arrow" width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="hiw-step">
+      <div class="hiw-tooltip">
+        <div class="hiw-tooltip-inner">
+          <span class="hiw-tt-tag">Step 02</span>
+          <div class="hiw-tt-title">Admin Reviews</div>
+          <div class="hiw-tt-div"></div>
+          <div class="hiw-tt-desc">Our team reviews your listing and confirms eligibility based on appliance type and your location within the 40 km service zone.</div>
+          <span class="hiw-tt-pill">✅ Within 24 hours</span>
+        </div>
+        <div class="hiw-tt-caret"></div>
+      </div>
+      <div class="hiw-icon-wrap">
+        <span class="hiw-badge">2</span>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="hiw-step-label">Review</div>
+    </div>
+
+    <div class="hiw-connector">
+      <div class="hiw-line">
+        <svg class="hiw-arrow" width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="hiw-step step-3">
+      <div class="hiw-tooltip">
+        <div class="hiw-tooltip-inner" style="border-color:rgba(255,205,30,.25)">
+          <span class="hiw-tt-tag" style="background:rgba(255,205,30,.1);color:#FFCD1E;border-color:rgba(255,205,30,.22)">Step 03</span>
+          <div class="hiw-tt-title">Schedule Pickup</div>
+          <div class="hiw-tt-div" style="background:rgba(255,205,30,.15)"></div>
+          <div class="hiw-tt-desc">Once approved, we call to fix a time. Our team drives directly to your doorstep — you stay home, we do the heavy lifting.</div>
+          <span class="hiw-tt-pill" style="background:rgba(255,205,30,.08);color:#FFCD1E;border-color:rgba(255,205,30,.2)">🚛 Doorstep · Your schedule</span>
+        </div>
+        <div class="hiw-tt-caret" style="background:#002830;border-color:rgba(255,205,30,.25)"></div>
+      </div>
+      <div class="hiw-icon-wrap">
+        <span class="hiw-badge">3</span>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 17H5a2 2 0 01-2-2V7a2 2 0 012-2h9l4 4v6a2 2 0 01-2 2h-1M8 17a2 2 0 100 4 2 2 0 000-4zm9 0a2 2 0 100 4 2 2 0 000-4z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 5v4h5"/>
+        </svg>
+      </div>
+      <div class="hiw-step-label">Pickup</div>
+    </div>
+
+    <div class="hiw-connector">
+      <div class="hiw-line">
+        <svg class="hiw-arrow" width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="hiw-step step-4">
+      <div class="hiw-tooltip">
+        <div class="hiw-tooltip-inner" style="border-color:rgba(255,205,30,.25)">
+          <span class="hiw-tt-tag" style="background:rgba(255,205,30,.1);color:#FFCD1E;border-color:rgba(255,205,30,.22)">Step 04</span>
+          <div class="hiw-tt-title">Get Paid on the Spot</div>
+          <div class="hiw-tt-div" style="background:rgba(255,205,30,.15)"></div>
+          <div class="hiw-tt-desc">Our team arrives, inspects the appliance, and pays you instantly — cash or UPI. No delays, no hidden deductions, ever.</div>
+          <span class="hiw-tt-pill" style="background:rgba(255,205,30,.08);color:#FFCD1E;border-color:rgba(255,205,30,.2)">💰 Cash or UPI · Instant</span>
+        </div>
+        <div class="hiw-tt-caret" style="background:#002830;border-color:rgba(255,205,30,.25)"></div>
+      </div>
+      <div class="hiw-icon-wrap">
+        <span class="hiw-badge">4</span>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 8h6M9 12h6m-6 0l4 6M9 8a3 3 0 100 4"/>
+        </svg>
+      </div>
+      <div class="hiw-step-label">Get Paid</div>
+    </div>
+  </div>
+
+  <div class="hiw-cta">
+    <a href="#contact" class="btn-primary">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+      </svg>
+      List Your Appliance — Free
+    </a>
+    <p style="color:rgba(255,255,255,.3); font-size:0.8rem; text-align:center;">
+      Kakinada &amp; 40 km surrounds &nbsp;·&nbsp; Cash or UPI on pickup day
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ RATES ════════════════════════════ -->
+<div class="rates-section" id="rates">
+  <div class="rates-header reveal">
+    <div class="section-badge" style="background:rgba(255,205,30,.1);border-color:rgba(255,205,30,.25);color:#FFCD1E;">
+      <span class="dot-sm" style="background:#FFCD1E;"></span> Updated Weekly
+    </div>
+    <h2 class="section-title light" style="margin-top:0.5rem;">Estimated Pickup Rates</h2>
+    <p class="section-sub light" style="margin:0.5rem auto 0; text-align:center;">
+      Fair market prices — final amount confirmed at pickup after inspection
+    </p>
+  </div>
+  <div class="rates-grid reveal">
+    <div class="rate-card">
+      <div class="rate-emoji">🧊</div>
+      <div class="rate-name">Refrigerator</div>
+      <div class="rate-range">₹1,500 – ₹5,000</div>
+      <div class="rate-note">Single / Double door</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-emoji">❄️</div>
+      <div class="rate-name">Air Conditioner</div>
+      <div class="rate-range">₹2,000 – ₹8,000</div>
+      <div class="rate-note">Split / Window</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-emoji">🫧</div>
+      <div class="rate-name">Washing Machine</div>
+      <div class="rate-range">₹800 – ₹3,000</div>
+      <div class="rate-note">Top / Front load</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-emoji">💻</div>
+      <div class="rate-name">Laptop</div>
+      <div class="rate-range">₹2,000 – ₹12,000</div>
+      <div class="rate-note">All brands</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-emoji">📱</div>
+      <div class="rate-name">Mobile Phone</div>
+      <div class="rate-range">₹500 – ₹10,000</div>
+      <div class="rate-note">Android &amp; iPhone</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-emoji">📺</div>
+      <div class="rate-name">Television</div>
+      <div class="rate-range">₹1,000 – ₹15,000</div>
+      <div class="rate-note">LED / Smart TV</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ TESTIMONIALS ═════════════════════ -->
+<section class="section test-section">
+  <div class="test-header reveal">
+    <div class="section-badge"><span class="dot-sm"></span> Customer Stories</div>
+    <h2 class="section-title">What Our Sellers Say</h2>
+    <p class="section-sub" style="margin:0.5rem auto 0; text-align:center;">
+      Real reviews from real customers in Kakinada
+    </p>
+  </div>
+  <div class="test-grid reveal">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Listed my old refrigerator and within 24 hours the team called and fixed a pickup time. Got paid ₹3,200 on the spot via UPI. Absolutely hassle-free!"</p>
+      <div class="test-author">
+        <div class="test-avatar">RK</div>
+        <div>
+          <div class="test-name">Ravi Kumar</div>
+          <div class="test-meta">Kakinada · Refrigerator</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Sold my broken AC at a great rate. The team was professional, came on time, and the payment was immediate. No bargaining, no drama — just smooth!"</p>
+      <div class="test-author">
+        <div class="test-avatar">SP</div>
+        <div>
+          <div class="test-name">Sunitha Prasad</div>
+          <div class="test-meta">Samalkot · Air Conditioner</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Had 3 old laptops lying around. Listed all of them, got a combined ₹14,000. The guys even helped carry them downstairs. Will recommend to everyone!"</p>
+      <div class="test-author">
+        <div class="test-avatar">VM</div>
+        <div>
+          <div class="test-name">Venkat Mohan</div>
+          <div class="test-meta">Rajahmundry · 3 Laptops</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CTA BANNER ═══════════════════════ -->
+<div class="cta-banner" id="contact">
+  <div class="cta-inner">
+    <div class="cta-pre">Ready to earn from your old appliances?</div>
+    <h2 class="cta-h2">Turn Your Clutter Into Cash Today</h2>
+    <p class="cta-sub">Join 200+ satisfied sellers in Kakinada. Free listing, doorstep pickup, instant payment. It really is that simple.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+        </svg>
+        List Your Appliance — Free
+      </a>
+      <a href="#how-it-works" class="btn-outline">See How It Works</a>
+    </div>
+    <div class="cta-note">No fees · No paperwork · Cash or UPI on pickup day</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">♻</div>
+        <span class="logo-text">E-Scrap<span>Bazar</span></span>
+      </a>
+      <p class="footer-tagline">Kakinada's trusted doorstep appliance pickup service. Sell old electronics &amp; appliances — get paid instantly.</p>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-links">
+        <a href="#categories">Categories</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#rates">Pricing Rates</a>
+        <a href="#contact">List Appliance</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Service Area</div>
+      <div class="footer-links">
+        <a href="#">Kakinada</a>
+        <a href="#">Rajahmundry</a>
+        <a href="#">Samalkot</a>
+        <a href="#">Amalapuram</a>
+        <a href="#">40 km radius</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 - ScrapConnect. All rights reserved.</span>
+    <span class="footer-eco">♻ Responsibly recycling e-waste for a greener Kakinada</span>
+  </div>
+</footer>
+
+<script>
+  /* ─── Hero carousel ─────────────────────────────────────────── */
+  const CARDS = [
+    { emoji:'🧊', name:'Refrigerators', desc:'Single door, double door, side-by-side and mini fridges', price:'₹1,500–₹5,000', count:'0', chips:['Single Door','Double Door','Side-by-Side'], accent:'#3B82F6' },
+    { emoji:'🫧', name:'Washing Machines', desc:'Top load, front load and semi-automatic washing machines', price:'₹800–₹3,000', count:'0', chips:['Top Load','Front Load','Semi-Auto'], accent:'#06B6D4' },
+    { emoji:'❄️', name:'Air Conditioners', desc:'Split AC, window AC, portable AC and cassette ACs', price:'₹2,000–₹8,000', count:'0', chips:['Split AC','Window AC','Portable'], accent:'#0EA5E9' },
+    { emoji:'💻', name:'Laptops', desc:'Gaming laptops, ultrabooks, Chromebooks and business laptops', price:'₹2,000–₹12,000', count:'0', chips:['Gaming','Ultrabook','Business'], accent:'#6366F1' },
+    { emoji:'📱', name:'Mobile Phones', desc:'Smartphones, feature phones, tablets and phablets', price:'₹500–₹10,000', count:'0', chips:['Android','iPhone','Tablet'], accent:'#8B5CF6' },
+    { emoji:'📺', name:'TVs', desc:'LED, OLED, QLED, Smart TVs and plasma televisions', price:'₹1,000–₹15,000', count:'0', chips:['LED TV','OLED TV','Smart TV'], accent:'#EC4899' },
+    { emoji:'🖥️', name:'Computers', desc:'Desktop PCs, all-in-one, mini PCs and workstations', price:'₹1,000–₹8,000', count:'0', chips:['Desktop','All-in-One','Mini PC'], accent:'#3B82F6' },
+    { emoji:'🎮', name:'Gaming Consoles', desc:'PlayStation, Xbox, Nintendo Switch and handheld consoles', price:'₹1,000–₹25,000', count:'0', chips:['PlayStation','Xbox','Switch'], accent:'#10B981' },
+  ];
+
+  let idx = 0;
+  const el = {
+    header:  document.getElementById('cardHeader'),
+    emoji:   document.getElementById('cardEmoji'),
+    name:    document.getElementById('cardName'),
+    desc:    document.getElementById('cardDesc'),
+    price:   document.getElementById('cardPrice'),
+    count:   document.getElementById('cardCount'),
+    chips:   document.getElementById('cardChips'),
+    cta:     document.getElementById('cardCta'),
+    prog:    document.getElementById('cardProg'),
+    dots:    document.getElementById('cardDots'),
+    counter: document.getElementById('cardCounter'),
+    label:   document.getElementById('cardAccentLabel'),
+  };
+
+  function buildDots() {
+    el.dots.innerHTML = '';
+    CARDS.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'card-dot';
+      d.style.cssText = `width:${i === idx ? 18 : 6}px; background:${i === idx ? CARDS[idx].accent : '#E2E8F0'};`;
+      d.onclick = () => goTo(i);
+      el.dots.appendChild(d);
+    });
+  }
+
+  function render() {
+    const c = CARDS[idx];
+    el.header.style.background = `linear-gradient(150deg, ${c.accent}18, ${c.accent}40)`;
+    el.emoji.textContent  = c.emoji;
+    el.emoji.style.animation = 'none'; el.emoji.offsetHeight; el.emoji.style.animation = '';
+    el.name.textContent   = c.name;
+    el.desc.textContent   = c.desc;
+    el.price.textContent  = c.price;
+    el.price.style.color  = c.accent;
+    el.count.textContent  = c.count + '+ items';
+    el.counter.textContent = `${idx+1} / ${CARDS.length}`;
+    el.counter.style.cssText = `background:${c.accent}1a; color:${c.accent}; border:1px solid ${c.accent}33; font-size:0.6rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px;`;
+    el.label.style.color  = c.accent;
+    el.cta.style.background = c.accent;
+    el.prog.style.background = c.accent;
+    el.prog.style.animation = 'none'; el.prog.offsetHeight; el.prog.style.animation = 'progBar 3s linear infinite';
+    el.chips.innerHTML = c.chips.map(ch =>
+      `<span class="card-chip" style="background:${c.accent}14; color:${c.accent}; border:1px solid ${c.accent}22">${ch}</span>`
+    ).join('');
+    buildDots();
+  }
+
+  function goTo(i) { idx = i; render(); clearInterval(timer); timer = setInterval(advance, 3000); }
+  function advance() { idx = (idx + 1) % CARDS.length; render(); }
+
+  render();
+  let timer = setInterval(advance, 3000);
+
+  /* ─── Search ──────────────────────────────────────────────── */
+  function handleSearch(e) {
+    e.preventDefault();
+    alert('Redirecting to listings...\n(Connect this to your React app)');
+  }
+  function handleTag(tag) {
+    alert('Searching for: ' + tag + '\n(Connect this to your React app)');
+  }
+
+  /* ─── Scroll reveal ──────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

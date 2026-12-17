@@ -1,0 +1,573 @@
+Script started on 2026-06-24 05:13:31+00:00 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="103" LINES="57"]
+]0;ec2-user@ip-172-31-85-108:~/E-ScrapBazar_Main[?2004h[ec2-user@ip-172-31-85-108 E-ScrapBazar_Main]$ [7mcd ~/E-ScrapBazar_Main[27m
+
+[7mgit status[27m[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccd ~/E-ScrapBazar_Main
+
+git status
+[?2004lOn branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	[31mmodified:   apphosting.yml[m
+	[31mmodified:   clients/.env.example[m
+	[31mmodified:   clients/.gitignore[m
+	[31mmodified:   clients/SETUP.md[m
+	[31mmodified:   clients/package-lock.json[m
+	[31mmodified:   clients/package.json[m
+	[31mmodified:   clients/postcss.config.js[m
+	[31mmodified:   clients/public/favicon.ico[m
+	[31mmodified:   clients/public/index.html[m
+	[31mmodified:   clients/public/logo192.png[m
+	[31mmodified:   clients/public/logo512.png[m
+	[31mmodified:   clients/public/manifest.json[m
+	[31mmodified:   clients/public/robots.txt[m
+	[31mmodified:   clients/scrapbazaar.html[m
+	[31mmodified:   clients/src/App.js[m
+	[31mmodified:   clients/src/components/auth/EmailFlow.jsx[m
+	[31mmodified:   clients/src/components/auth/LoginModal.jsx[m
+	[31mmodified:   clients/src/components/auth/PhoneFlow.jsx[m
+	[31mmodified:   clients/src/components/common/Badge.jsx[m
+	[31mmodified:   clients/src/components/common/Footer.jsx[m
+	[31mmodified:   clients/src/components/common/Icons.jsx[m
+	[31mmodified:   clients/src/components/common/ListingCard.jsx[m
+	[31mmodified:   clients/src/components/common/LoadingSpinner.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal_backup.jsx[m
+	[31mmodified:   clients/src/components/common/Navbar.jsx[m
+	[31mmodified:   clients/src/components/common/OurServiceMap.jsx[m
+	[31mmodified:   clients/src/components/common/StarRating.jsx[m
+	[31mmodified:   clients/src/components/common/Toast.jsx[m
+	[31mmodified:   clients/src/components/detail/ChatBox.jsx[m
+	[31mmodified:   clients/src/components/detail/ImageGallery.jsx[m
+	[31mmodified:   clients/src/components/detail/RelatedListings.jsx[m
+	[31mmodified:   clients/src/components/detail/SafetyTips.jsx[m
+	[31mmodified:   clients/src/components/detail/SellerCard.jsx[m
+	[31mmodified:   clients/src/components/home/CTABanner.jsx[m
+	[31mmodified:   clients/src/components/home/CategoryGrid.jsx[m
+	[31mmodified:   clients/src/components/home/ContinueBanner.jsx[m
+	[31mmodified:   clients/src/components/home/EnvironmentalImpact.jsx[m
+	[31mmodified:   clients/src/components/home/FeaturedListings.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSection.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSectionNew.jsx[m
+	[31mmodified:   clients/src/components/home/HowItWorks.jsx[m
+	[31mmodified:   clients/src/components/home/LoginNudgePopup.jsx[m
+	[31mmodified:   clients/src/components/home/RecentProjects.jsx[m
+	[31mmodified:   clients/src/components/home/StatsBar.jsx[m
+	[31mmodified:   clients/src/components/home/Testimonials.jsx[m
+	[31mmodified:   clients/src/components/home/TrendingRates.jsx[m
+	[31mmodified:   clients/src/components/home/WhyChooseUs.jsx[m
+	[31mmodified:   clients/src/components/listings/FilterSidebar.jsx[m
+	[31mmodified:   clients/src/components/listings/ListingsToolbar.jsx[m
+	[31mmodified:   clients/src/components/post/StepIndicator.jsx[m
+	[31mmodified:   clients/src/components/post/steps/CategoryStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep_backup.jsx[m
+	[31mmodified:   clients/src/components/post/steps/DetailsStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/MediaStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/PreviewStep.jsx[m
+	[31mmodified:   clients/src/config/firebase.js[m
+	[31mmodified:   clients/src/context/AppContext.js[m
+	[31mmodified:   clients/src/data/categories.json[m
+	[31mmodified:   clients/src/data/cities.json[m
+	[31mmodified:   clients/src/data/listings_11.json[m
+	[31mmodified:   clients/src/data/stats.json[m
+	[31mmodified:   clients/src/data/users.json[m
+	[31mmodified:   clients/src/hooks/useLocalStorage.js[m
+	[31mmodified:   clients/src/index.css[m
+	[31mmodified:   clients/src/index.js[m
+	[31mmodified:   clients/src/pages/HomePage.jsx[m
+	[31mmodified:   clients/src/pages/HomePage_bacupd.jsx[m
+	[31mmodified:   clients/src/pages/Homenew.jsx[m
+	[31mmodified:   clients/src/pages/ItemDetailPage.jsx[m
+	[31mmodified:   clients/src/pages/ListingsPage.jsx[m
+	[31mmodified:   clients/src/pages/LoginPage.jsx[m
+	[31mmodified:   clients/src/pages/NotFoundPage.jsx[m
+	[31mmodified:   clients/src/pages/PostAdPage.jsx[m
+	[31mmodified:   clients/src/pages/ProfilePage.jsx[m
+	[31mmodified:   clients/src/pages/ResetPasswordPage.jsx[m
+	[31mmodified:   clients/src/pages/SavedPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminCategories.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminDashboard.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminListings.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLocations.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLoginPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminNews.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminServiceAreas.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminUsers.jsx[m
+	[31mmodified:   clients/src/pages/admin/SellRequests.jsx[m
+	[31mmodified:   clients/src/services/api.js[m
+	[31mmodified:   clients/src/utils/animations.js[m
+	[31mmodified:   clients/tailwind.config.js[m
+	[31mmodified:   server/.env[m
+	[31mmodified:   server/.env.example[m
+	[31mmodified:   server/.gitignore[m
+	[31mmodified:   server/config/db.js[m
+	[31mmodified:   server/config/email.js[m
+	[31mmodified:   server/config/firebaseAdmin.js[m
+	[31mmodified:   server/index.js[m
+	[31mmodified:   server/media/.gitkeep[m
+	[31mmodified:   server/middleware/auth.js[m
+	[31mmodified:   server/models/AdminNotification.js[m
+	[31mmodified:   server/models/Category.js[m
+	[31mmodified:   server/models/City.js[m
+	[31mmodified:   server/models/Listing.js[m
+	[31mmodified:   server/models/News.js[m
+	[31mmodified:   server/models/SellRequest.js[m
+	[31mmodified:   server/models/ServiceArea.js[m
+	[31mmodified:   server/models/Stats.js[m
+	[31mmodified:   server/models/User.js[m
+	[31mmodified:   server/package-lock.json[m
+	[31mmodified:   server/package.json[m
+	[31mmodified:   server/routes/admin.js[m
+	[31mmodified:   server/routes/auth.js[m
+	[31mmodified:   server/routes/categories.js[m
+	[31mmodified:   server/routes/cities.js[m
+	[31mmodified:   server/routes/listings.js[m
+	[31mmodified:   server/routes/news.js[m
+	[31mmodified:   server/routes/sellRequests.js[m
+	[31mmodified:   server/routes/serviceAreas.js[m
+	[31mmodified:   server/routes/stats.js[m
+	[31mmodified:   server/routes/upload.js[m
+	[31mmodified:   server/routes/users.js[m
+	[31mmodified:   server/seed/createAdmin.js[m
+	[31mmodified:   server/seed/seed.js[m
+	[31mmodified:   server/seed/seedCategories.js[m
+	[31mmodified:   server/seed/seedNews.js[m
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31mpath[m
+
+no changes added to commit (use "git add" and/or "git commit -a")
+]0;ec2-user@ip-172-31-85-108:~/E-ScrapBazar_Main[?2004h[ec2-user@ip-172-31-85-108 E-ScrapBazar_Main]$ git status
+[?2004lOn branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	[31mmodified:   apphosting.yml[m
+	[31mmodified:   clients/.env.example[m
+	[31mmodified:   clients/.gitignore[m
+	[31mmodified:   clients/SETUP.md[m
+	[31mmodified:   clients/package-lock.json[m
+	[31mmodified:   clients/package.json[m
+	[31mmodified:   clients/postcss.config.js[m
+	[31mmodified:   clients/public/favicon.ico[m
+	[31mmodified:   clients/public/index.html[m
+	[31mmodified:   clients/public/logo192.png[m
+	[31mmodified:   clients/public/logo512.png[m
+	[31mmodified:   clients/public/manifest.json[m
+	[31mmodified:   clients/public/robots.txt[m
+	[31mmodified:   clients/scrapbazaar.html[m
+	[31mmodified:   clients/src/App.js[m
+	[31mmodified:   clients/src/components/auth/EmailFlow.jsx[m
+	[31mmodified:   clients/src/components/auth/LoginModal.jsx[m
+	[31mmodified:   clients/src/components/auth/PhoneFlow.jsx[m
+	[31mmodified:   clients/src/components/common/Badge.jsx[m
+	[31mmodified:   clients/src/components/common/Footer.jsx[m
+	[31mmodified:   clients/src/components/common/Icons.jsx[m
+	[31mmodified:   clients/src/components/common/ListingCard.jsx[m
+	[31mmodified:   clients/src/components/common/LoadingSpinner.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal_backup.jsx[m
+	[31mmodified:   clients/src/components/common/Navbar.jsx[m
+	[31mmodified:   clients/src/components/common/OurServiceMap.jsx[m
+	[31mmodified:   clients/src/components/common/StarRating.jsx[m
+	[31mmodified:   clients/src/components/common/Toast.jsx[m
+	[31mmodified:   clients/src/components/detail/ChatBox.jsx[m
+	[31mmodified:   clients/src/components/detail/ImageGallery.jsx[m
+	[31mmodified:   clients/src/components/detail/RelatedListings.jsx[m
+	[31mmodified:   clients/src/components/detail/SafetyTips.jsx[m
+	[31mmodified:   clients/src/components/detail/SellerCard.jsx[m
+	[31mmodified:   clients/src/components/home/CTABanner.jsx[m
+	[31mmodified:   clients/src/components/home/CategoryGrid.jsx[m
+	[31mmodified:   clients/src/components/home/ContinueBanner.jsx[m
+	[31mmodified:   clients/src/components/home/EnvironmentalImpact.jsx[m
+	[31mmodified:   clients/src/components/home/FeaturedListings.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSection.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSectionNew.jsx[m
+	[31mmodified:   clients/src/components/home/HowItWorks.jsx[m
+	[31mmodified:   clients/src/components/home/LoginNudgePopup.jsx[m
+	[31mmodified:   clients/src/components/home/RecentProjects.jsx[m
+	[31mmodified:   clients/src/components/home/StatsBar.jsx[m
+	[31mmodified:   clients/src/components/home/Testimonials.jsx[m
+	[31mmodified:   clients/src/components/home/TrendingRates.jsx[m
+	[31mmodified:   clients/src/components/home/WhyChooseUs.jsx[m
+	[31mmodified:   clients/src/components/listings/FilterSidebar.jsx[m
+	[31mmodified:   clients/src/components/listings/ListingsToolbar.jsx[m
+	[31mmodified:   clients/src/components/post/StepIndicator.jsx[m
+	[31mmodified:   clients/src/components/post/steps/CategoryStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep_backup.jsx[m
+	[31mmodified:   clients/src/components/post/steps/DetailsStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/MediaStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/PreviewStep.jsx[m
+	[31mmodified:   clients/src/config/firebase.js[m
+	[31mmodified:   clients/src/context/AppContext.js[m
+	[31mmodified:   clients/src/data/categories.json[m
+	[31mmodified:   clients/src/data/cities.json[m
+	[31mmodified:   clients/src/data/listings_11.json[m
+	[31mmodified:   clients/src/data/stats.json[m
+	[31mmodified:   clients/src/data/users.json[m
+	[31mmodified:   clients/src/hooks/useLocalStorage.js[m
+	[31mmodified:   clients/src/index.css[m
+	[31mmodified:   clients/src/index.js[m
+	[31mmodified:   clients/src/pages/HomePage.jsx[m
+	[31mmodified:   clients/src/pages/HomePage_bacupd.jsx[m
+	[31mmodified:   clients/src/pages/Homenew.jsx[m
+	[31mmodified:   clients/src/pages/ItemDetailPage.jsx[m
+	[31mmodified:   clients/src/pages/ListingsPage.jsx[m
+	[31mmodified:   clients/src/pages/LoginPage.jsx[m
+	[31mmodified:   clients/src/pages/NotFoundPage.jsx[m
+	[31mmodified:   clients/src/pages/PostAdPage.jsx[m
+	[31mmodified:   clients/src/pages/ProfilePage.jsx[m
+	[31mmodified:   clients/src/pages/ResetPasswordPage.jsx[m
+	[31mmodified:   clients/src/pages/SavedPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminCategories.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminDashboard.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminListings.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLocations.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLoginPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminNews.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminServiceAreas.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminUsers.jsx[m
+	[31mmodified:   clients/src/pages/admin/SellRequests.jsx[m
+	[31mmodified:   clients/src/services/api.js[m
+	[31mmodified:   clients/src/utils/animations.js[m
+	[31mmodified:   clients/tailwind.config.js[m
+	[31mmodified:   server/.env[m
+	[31mmodified:   server/.env.example[m
+	[31mmodified:   server/.gitignore[m
+	[31mmodified:   server/config/db.js[m
+	[31mmodified:   server/config/email.js[m
+	[31mmodified:   server/config/firebaseAdmin.js[m
+	[31mmodified:   server/index.js[m
+	[31mmodified:   server/media/.gitkeep[m
+	[31mmodified:   server/middleware/auth.js[m
+	[31mmodified:   server/models/AdminNotification.js[m
+	[31mmodified:   server/models/Category.js[m
+	[31mmodified:   server/models/City.js[m
+	[31mmodified:   server/models/Listing.js[m
+	[31mmodified:   server/models/News.js[m
+	[31mmodified:   server/models/SellRequest.js[m
+	[31mmodified:   server/models/ServiceArea.js[m
+	[31mmodified:   server/models/Stats.js[m
+	[31mmodified:   server/models/User.js[m
+	[31mmodified:   server/package-lock.json[m
+	[31mmodified:   server/package.json[m
+	[31mmodified:   server/routes/admin.js[m
+	[31mmodified:   server/routes/auth.js[m
+	[31mmodified:   server/routes/categories.js[m
+	[31mmodified:   server/routes/cities.js[m
+	[31mmodified:   server/routes/listings.js[m
+	[31mmodified:   server/routes/news.js[m
+	[31mmodified:   server/routes/sellRequests.js[m
+	[31mmodified:   server/routes/serviceAreas.js[m
+	[31mmodified:   server/routes/stats.js[m
+	[31mmodified:   server/routes/upload.js[m
+	[31mmodified:   server/routes/users.js[m
+	[31mmodified:   server/seed/createAdmin.js[m
+	[31mmodified:   server/seed/seed.js[m
+	[31mmodified:   server/seed/seedCategories.js[m
+	[31mmodified:   server/seed/seedNews.js[m
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31mpath[m
+
+no changes added to commit (use "git add" and/or "git commit -a")
+]0;ec2-user@ip-172-31-85-108:~/E-ScrapBazar_Main[?2004h[ec2-user@ip-172-31-85-108 E-ScrapBazar_Main]$ git statuscd ~/E-ScrapBazar_Main[12Pgit status
+[?2004lOn branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	[31mmodified:   apphosting.yml[m
+	[31mmodified:   clients/.env.example[m
+	[31mmodified:   clients/.gitignore[m
+	[31mmodified:   clients/SETUP.md[m
+	[31mmodified:   clients/package-lock.json[m
+	[31mmodified:   clients/package.json[m
+	[31mmodified:   clients/postcss.config.js[m
+	[31mmodified:   clients/public/favicon.ico[m
+	[31mmodified:   clients/public/index.html[m
+	[31mmodified:   clients/public/logo192.png[m
+	[31mmodified:   clients/public/logo512.png[m
+	[31mmodified:   clients/public/manifest.json[m
+	[31mmodified:   clients/public/robots.txt[m
+	[31mmodified:   clients/scrapbazaar.html[m
+	[31mmodified:   clients/src/App.js[m
+	[31mmodified:   clients/src/components/auth/EmailFlow.jsx[m
+	[31mmodified:   clients/src/components/auth/LoginModal.jsx[m
+	[31mmodified:   clients/src/components/auth/PhoneFlow.jsx[m
+	[31mmodified:   clients/src/components/common/Badge.jsx[m
+	[31mmodified:   clients/src/components/common/Footer.jsx[m
+	[31mmodified:   clients/src/components/common/Icons.jsx[m
+	[31mmodified:   clients/src/components/common/ListingCard.jsx[m
+	[31mmodified:   clients/src/components/common/LoadingSpinner.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal_backup.jsx[m
+	[31mmodified:   clients/src/components/common/Navbar.jsx[m
+	[31mmodified:   clients/src/components/common/OurServiceMap.jsx[m
+	[31mmodified:   clients/src/components/common/StarRating.jsx[m
+	[31mmodified:   clients/src/components/common/Toast.jsx[m
+	[31mmodified:   clients/src/components/detail/ChatBox.jsx[m
+	[31mmodified:   clients/src/components/detail/ImageGallery.jsx[m
+	[31mmodified:   clients/src/components/detail/RelatedListings.jsx[m
+	[31mmodified:   clients/src/components/detail/SafetyTips.jsx[m
+	[31mmodified:   clients/src/components/detail/SellerCard.jsx[m
+	[31mmodified:   clients/src/components/home/CTABanner.jsx[m
+	[31mmodified:   clients/src/components/home/CategoryGrid.jsx[m
+	[31mmodified:   clients/src/components/home/ContinueBanner.jsx[m
+	[31mmodified:   clients/src/components/home/EnvironmentalImpact.jsx[m
+	[31mmodified:   clients/src/components/home/FeaturedListings.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSection.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSectionNew.jsx[m
+	[31mmodified:   clients/src/components/home/HowItWorks.jsx[m
+	[31mmodified:   clients/src/components/home/LoginNudgePopup.jsx[m
+	[31mmodified:   clients/src/components/home/RecentProjects.jsx[m
+	[31mmodified:   clients/src/components/home/StatsBar.jsx[m
+	[31mmodified:   clients/src/components/home/Testimonials.jsx[m
+	[31mmodified:   clients/src/components/home/TrendingRates.jsx[m
+	[31mmodified:   clients/src/components/home/WhyChooseUs.jsx[m
+	[31mmodified:   clients/src/components/listings/FilterSidebar.jsx[m
+	[31mmodified:   clients/src/components/listings/ListingsToolbar.jsx[m
+	[31mmodified:   clients/src/components/post/StepIndicator.jsx[m
+	[31mmodified:   clients/src/components/post/steps/CategoryStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep_backup.jsx[m
+	[31mmodified:   clients/src/components/post/steps/DetailsStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/MediaStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/PreviewStep.jsx[m
+	[31mmodified:   clients/src/config/firebase.js[m
+	[31mmodified:   clients/src/context/AppContext.js[m
+	[31mmodified:   clients/src/data/categories.json[m
+	[31mmodified:   clients/src/data/cities.json[m
+	[31mmodified:   clients/src/data/listings_11.json[m
+	[31mmodified:   clients/src/data/stats.json[m
+	[31mmodified:   clients/src/data/users.json[m
+	[31mmodified:   clients/src/hooks/useLocalStorage.js[m
+	[31mmodified:   clients/src/index.css[m
+	[31mmodified:   clients/src/index.js[m
+	[31mmodified:   clients/src/pages/HomePage.jsx[m
+	[31mmodified:   clients/src/pages/HomePage_bacupd.jsx[m
+	[31mmodified:   clients/src/pages/Homenew.jsx[m
+	[31mmodified:   clients/src/pages/ItemDetailPage.jsx[m
+	[31mmodified:   clients/src/pages/ListingsPage.jsx[m
+	[31mmodified:   clients/src/pages/LoginPage.jsx[m
+	[31mmodified:   clients/src/pages/NotFoundPage.jsx[m
+	[31mmodified:   clients/src/pages/PostAdPage.jsx[m
+	[31mmodified:   clients/src/pages/ProfilePage.jsx[m
+	[31mmodified:   clients/src/pages/ResetPasswordPage.jsx[m
+	[31mmodified:   clients/src/pages/SavedPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminCategories.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminDashboard.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminListings.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLocations.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLoginPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminNews.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminServiceAreas.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminUsers.jsx[m
+	[31mmodified:   clients/src/pages/admin/SellRequests.jsx[m
+	[31mmodified:   clients/src/services/api.js[m
+	[31mmodified:   clients/src/utils/animations.js[m
+	[31mmodified:   clients/tailwind.config.js[m
+	[31mmodified:   server/.env[m
+	[31mmodified:   server/.env.example[m
+	[31mmodified:   server/.gitignore[m
+	[31mmodified:   server/config/db.js[m
+	[31mmodified:   server/config/email.js[m
+	[31mmodified:   server/config/firebaseAdmin.js[m
+	[31mmodified:   server/index.js[m
+	[31mmodified:   server/media/.gitkeep[m
+	[31mmodified:   server/middleware/auth.js[m
+	[31mmodified:   server/models/AdminNotification.js[m
+	[31mmodified:   server/models/Category.js[m
+	[31mmodified:   server/models/City.js[m
+	[31mmodified:   server/models/Listing.js[m
+	[31mmodified:   server/models/News.js[m
+	[31mmodified:   server/models/SellRequest.js[m
+	[31mmodified:   server/models/ServiceArea.js[m
+	[31mmodified:   server/models/Stats.js[m
+	[31mmodified:   server/models/User.js[m
+	[31mmodified:   server/package-lock.json[m
+	[31mmodified:   server/package.json[m
+	[31mmodified:   server/routes/admin.js[m
+	[31mmodified:   server/routes/auth.js[m
+	[31mmodified:   server/routes/categories.js[m
+	[31mmodified:   server/routes/cities.js[m
+	[31mmodified:   server/routes/listings.js[m
+	[31mmodified:   server/routes/news.js[m
+	[31mmodified:   server/routes/sellRequests.js[m
+	[31mmodified:   server/routes/serviceAreas.js[m
+	[31mmodified:   server/routes/stats.js[m
+	[31mmodified:   server/routes/upload.js[m
+	[31mmodified:   server/routes/users.js[m
+	[31mmodified:   server/seed/createAdmin.js[m
+	[31mmodified:   server/seed/seed.js[m
+	[31mmodified:   server/seed/seedCategories.js[m
+	[31mmodified:   server/seed/seedNews.js[m
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31mpath[m
+
+no changes added to commit (use "git add" and/or "git commit -a")
+]0;ec2-user@ip-172-31-85-108:~/E-ScrapBazar_Main[?2004h[ec2-user@ip-172-31-85-108 E-ScrapBazar_Main]$ [7mcd ~/E-ScrapBazar_Main[27m
+
+[7mgit status[27m
+[7mgit remote -v[27m[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccd ~/E-ScrapBazar_Main
+
+git status
+git remote -v
+[?2004lOn branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	[31mmodified:   apphosting.yml[m
+	[31mmodified:   clients/.env.example[m
+	[31mmodified:   clients/.gitignore[m
+	[31mmodified:   clients/SETUP.md[m
+	[31mmodified:   clients/package-lock.json[m
+	[31mmodified:   clients/package.json[m
+	[31mmodified:   clients/postcss.config.js[m
+	[31mmodified:   clients/public/favicon.ico[m
+	[31mmodified:   clients/public/index.html[m
+	[31mmodified:   clients/public/logo192.png[m
+	[31mmodified:   clients/public/logo512.png[m
+	[31mmodified:   clients/public/manifest.json[m
+	[31mmodified:   clients/public/robots.txt[m
+	[31mmodified:   clients/scrapbazaar.html[m
+	[31mmodified:   clients/src/App.js[m
+	[31mmodified:   clients/src/components/auth/EmailFlow.jsx[m
+	[31mmodified:   clients/src/components/auth/LoginModal.jsx[m
+	[31mmodified:   clients/src/components/auth/PhoneFlow.jsx[m
+	[31mmodified:   clients/src/components/common/Badge.jsx[m
+	[31mmodified:   clients/src/components/common/Footer.jsx[m
+	[31mmodified:   clients/src/components/common/Icons.jsx[m
+	[31mmodified:   clients/src/components/common/ListingCard.jsx[m
+	[31mmodified:   clients/src/components/common/LoadingSpinner.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal.jsx[m
+	[31mmodified:   clients/src/components/common/LocationModal_backup.jsx[m
+	[31mmodified:   clients/src/components/common/Navbar.jsx[m
+	[31mmodified:   clients/src/components/common/OurServiceMap.jsx[m
+	[31mmodified:   clients/src/components/common/StarRating.jsx[m
+	[31mmodified:   clients/src/components/common/Toast.jsx[m
+	[31mmodified:   clients/src/components/detail/ChatBox.jsx[m
+	[31mmodified:   clients/src/components/detail/ImageGallery.jsx[m
+	[31mmodified:   clients/src/components/detail/RelatedListings.jsx[m
+	[31mmodified:   clients/src/components/detail/SafetyTips.jsx[m
+	[31mmodified:   clients/src/components/detail/SellerCard.jsx[m
+	[31mmodified:   clients/src/components/home/CTABanner.jsx[m
+	[31mmodified:   clients/src/components/home/CategoryGrid.jsx[m
+	[31mmodified:   clients/src/components/home/ContinueBanner.jsx[m
+	[31mmodified:   clients/src/components/home/EnvironmentalImpact.jsx[m
+	[31mmodified:   clients/src/components/home/FeaturedListings.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSection.jsx[m
+	[31mmodified:   clients/src/components/home/HeroSectionNew.jsx[m
+	[31mmodified:   clients/src/components/home/HowItWorks.jsx[m
+	[31mmodified:   clients/src/components/home/LoginNudgePopup.jsx[m
+	[31mmodified:   clients/src/components/home/RecentProjects.jsx[m
+	[31mmodified:   clients/src/components/home/StatsBar.jsx[m
+	[31mmodified:   clients/src/components/home/Testimonials.jsx[m
+	[31mmodified:   clients/src/components/home/TrendingRates.jsx[m
+	[31mmodified:   clients/src/components/home/WhyChooseUs.jsx[m
+	[31mmodified:   clients/src/components/listings/FilterSidebar.jsx[m
+	[31mmodified:   clients/src/components/listings/ListingsToolbar.jsx[m
+	[31mmodified:   clients/src/components/post/StepIndicator.jsx[m
+	[31mmodified:   clients/src/components/post/steps/CategoryStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/ContactStep_backup.jsx[m
+	[31mmodified:   clients/src/components/post/steps/DetailsStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/MediaStep.jsx[m
+	[31mmodified:   clients/src/components/post/steps/PreviewStep.jsx[m
+	[31mmodified:   clients/src/config/firebase.js[m
+	[31mmodified:   clients/src/context/AppContext.js[m
+	[31mmodified:   clients/src/data/categories.json[m
+	[31mmodified:   clients/src/data/cities.json[m
+	[31mmodified:   clients/src/data/listings_11.json[m
+	[31mmodified:   clients/src/data/stats.json[m
+	[31mmodified:   clients/src/data/users.json[m
+	[31mmodified:   clients/src/hooks/useLocalStorage.js[m
+	[31mmodified:   clients/src/index.css[m
+	[31mmodified:   clients/src/index.js[m
+	[31mmodified:   clients/src/pages/HomePage.jsx[m
+	[31mmodified:   clients/src/pages/HomePage_bacupd.jsx[m
+	[31mmodified:   clients/src/pages/Homenew.jsx[m
+	[31mmodified:   clients/src/pages/ItemDetailPage.jsx[m
+	[31mmodified:   clients/src/pages/ListingsPage.jsx[m
+	[31mmodified:   clients/src/pages/LoginPage.jsx[m
+	[31mmodified:   clients/src/pages/NotFoundPage.jsx[m
+	[31mmodified:   clients/src/pages/PostAdPage.jsx[m
+	[31mmodified:   clients/src/pages/ProfilePage.jsx[m
+	[31mmodified:   clients/src/pages/ResetPasswordPage.jsx[m
+	[31mmodified:   clients/src/pages/SavedPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminCategories.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminDashboard.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminListings.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLocations.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminLoginPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminNews.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminPage.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminServiceAreas.jsx[m
+	[31mmodified:   clients/src/pages/admin/AdminUsers.jsx[m
+	[31mmodified:   clients/src/pages/admin/SellRequests.jsx[m
+	[31mmodified:   clients/src/services/api.js[m
+	[31mmodified:   clients/src/utils/animations.js[m
+	[31mmodified:   clients/tailwind.config.js[m
+	[31mmodified:   server/.env[m
+	[31mmodified:   server/.env.example[m
+	[31mmodified:   server/.gitignore[m
+	[31mmodified:   server/config/db.js[m
+	[31mmodified:   server/config/email.js[m
+	[31mmodified:   server/config/firebaseAdmin.js[m
+	[31mmodified:   server/index.js[m
+	[31mmodified:   server/media/.gitkeep[m
+	[31mmodified:   server/middleware/auth.js[m
+	[31mmodified:   server/models/AdminNotification.js[m
+	[31mmodified:   server/models/Category.js[m
+	[31mmodified:   server/models/City.js[m
+	[31mmodified:   server/models/Listing.js[m
+	[31mmodified:   server/models/News.js[m
+	[31mmodified:   server/models/SellRequest.js[m
+	[31mmodified:   server/models/ServiceArea.js[m
+	[31mmodified:   server/models/Stats.js[m
+	[31mmodified:   server/models/User.js[m
+	[31mmodified:   server/package-lock.json[m
+	[31mmodified:   server/package.json[m
+	[31mmodified:   server/routes/admin.js[m
+	[31mmodified:   server/routes/auth.js[m
+	[31mmodified:   server/routes/categories.js[m
+	[31mmodified:   server/routes/cities.js[m
+	[31mmodified:   server/routes/listings.js[m
+	[31mmodified:   server/routes/news.js[m
+	[31mmodified:   server/routes/sellRequests.js[m
+	[31mmodified:   server/routes/serviceAreas.js[m
+	[31mmodified:   server/routes/stats.js[m
+	[31mmodified:   server/routes/upload.js[m
+	[31mmodified:   server/routes/users.js[m
+	[31mmodified:   server/seed/createAdmin.js[m
+	[31mmodified:   server/seed/seed.js[m
+	[31mmodified:   server/seed/seedCategories.js[m
+	[31mmodified:   server/seed/seedNews.js[m
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31mpath[m
+
+no changes added to commit (use "git add" and/or "git commit -a")
+origin	https://github.com/srichary-sys/E-ScrapBazar_Main.git (fetch)
+origin	https://github.com/srichary-sys/E-ScrapBazar_Main.git (push)
+]0;ec2-user@ip-172-31-85-108:~/E-ScrapBazar_Main[?2004h[ec2-user@ip-172-31-85-108 E-ScrapBazar_Main]$ git remote -v
+[?2004lorigin	https://github.com/srichary-sys/E-ScrapBazar_Main.git (fetch)
+origin	https://github.com/srichary-sys/E-ScrapBazar_Main.git (push)
+]0;ec2-user@ip-172-31-85-108:~/E-ScrapBazar_Main[?2004h[ec2-user@ip-172-31-85-108 E-ScrapBazar_Main]$ ^[[200~git remote add origin https://github.com/srichary-sys/E-ScrapBazar_AWS.git~[K[Kt[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit remote add origin https://github.com/srichary-s[1Pys/E-ScrapBazar_AWS.git[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit remote add origin https://github.com/srichary-sy[1Ps/E-ScrapBazar_AWS.git[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit remote add origin https://github.com/srichary-sys[1P/E-ScrapBazar_AWS.git[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit remote add origin https://github.com/srichary-sys/[1PE-ScrapBazar_AWS.git[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit remote add origin https://

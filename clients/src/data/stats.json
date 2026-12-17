@@ -1,0 +1,6 @@
+[
+  { "label": "Active Listings",      "value": "500+",   "icon": "📋", "desc": "Old appliances listed"         },
+  { "label": "Happy Sellers",        "value": "200+",   "icon": "😊", "desc": "Served in Kakinada area"       },
+  { "label": "Service Radius",       "value": "40 km",  "icon": "📍", "desc": "From Kakinada city centre"     },
+  { "label": "Appliances Collected", "value": "1,000+", "icon": "♻️", "desc": "Successfully picked up"        }
+]
